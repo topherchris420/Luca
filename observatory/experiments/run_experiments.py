@@ -1044,6 +1044,20 @@ class Runner(object):
         return env
 
 
+def _report_b1(measurements, status):
+    for cond in ("baseline", "collector"):
+        rates = [None] * measurements["repetitions"]
+        for row in measurements["runs"].get(cond) or ():
+            rep = row["rep"]
+            value = (row.get("bulk") or {}).get("mbit_per_s")
+            if 0 <= rep < len(rates) and type(value) in (int, float) and 0 <= value < float("inf"):
+                rates[rep] = value
+        complete = status in ("pass", "fail") and rates and all(rates)
+        detail = {"by_rep": rates, "median": statistics.median(rates) if complete else None}
+        # Keep optional diagnostics off the buffered result stream.
+        os.write(2, ("   B1 {} Mbit/s {}\n".format(cond, json.dumps(detail))).encode("ascii"))
+
+
 def main():
     p = argparse.ArgumentParser(description="Run the preregistered observatory experiments (Linux, root).")
     p.add_argument("--build-dir", default=os.path.join(OBS, "build"))
@@ -1117,6 +1131,12 @@ def main():
         print("{} {:<14} {}  ({})".format(key, e["verdict"], e["title"], e["summary"]))
         for c in e["criteria"]:
             print("   {:<4} {:<14} value={}".format(c["id"], c["verdict"], json.dumps(c.get("value"))[:80]))
+            if c["id"] == "B1":
+                try:
+                    _report_b1(e["measurements"], c["verdict"])
+                except Exception:
+                    # A diagnostic failure must never override the scored exit status.
+                    pass
     print("results: " + out)
     return 1 if failed else 0
 
