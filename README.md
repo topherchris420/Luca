@@ -1,12 +1,20 @@
+<div align="center">
+
 # Luca
+
+**Understand what a connected device’s network traffic can reveal.**
 
 Connect a phone, laptop, or IoT device to Luca’s dedicated Wi-Fi network to see what its traffic reveals. Luca analyzes the capture with Zeek and Suricata and returns a report organized by severity. The device needs no installed agent.
 
-[Quick start](#quick-start) · Debian-family Linux · [Apache 2.0](LICENSE.txt)
+**[Explore the synthetic demo](#public-demo)** · [Quick start](#quick-start) · [Review operational limits](#limitations-and-operational-security)
 
-![Luca traffic-analysis architecture](assets/luca-architecture.svg)
+Debian-family Linux · [Apache 2.0](LICENSE.txt)
+
+<img src="assets/luca-architecture.svg" alt="Traffic-analysis workflow for one authorized connected device: capture, inspect and report." width="1000" />
 
 *Traffic-analysis workflow for a single connected device.*
+
+</div>
 
 Luca is a derivative of [TinyCheck](https://github.com/KasperskyLab/TinyCheck), Kaspersky's open-source network inspection tool, and keeps its Apache 2.0 license.
 
